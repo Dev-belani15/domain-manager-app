@@ -29,5 +29,8 @@
     "google-auth-library": "^11.3.1",
     "jsonwebtoken": "^9.0.3",
     "xlsx": "^0.18.5"
-  }
+  },
+  "description": "Multi-tenant domain submission portal with secure admin dashboard, strict client data isolation and price-sorted listings — Supabase, Firebase Auth & Express.",
+  "keywords": ["domain-management", "multi-tenant", "saas", "supabase", "firebase", "express", "admin-dashboard"],
+  "author": "Dev Belani"
 }
