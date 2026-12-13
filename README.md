@@ -1,5 +1,11 @@
 # DomainPortal
 
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FC8E?logo=supabase&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black)
+![Multi-Tenant](https://img.shields.io/badge/Multi--Tenant-SaaS-blue)
+
 A secure, enterprise-grade multi-tenant domain submission portal and administrator dashboard powered by **Supabase PostgreSQL**, **Firebase Authentication**, and **Strict Client Data Isolation**.
 
 ---
@@ -99,3 +105,14 @@ Supports Email/Password Sign Up, Sign In, and Google OAuth popup.
    ```
    - Frontend: `http://localhost:5173`
    - Backend API: `http://localhost:3001`
+
+   ---
+
+   ## Author
+
+   Built by [Dev Belani](https://github.com/Dev-belani15).
+
+   ## License
+
+   No license has been added yet. All rights are reserved unless a license is added to this repository.
+   
