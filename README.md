@@ -114,5 +114,5 @@ Supports Email/Password Sign Up, Sign In, and Google OAuth popup.
 
    ## License
 
-   No license has been added yet. All rights are reserved unless a license is added to this repository.
+   This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
    
