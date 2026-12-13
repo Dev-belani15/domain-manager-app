@@ -1,5 +1,34 @@
-node_modules
-dist
+# Dependencies & build output
+node_modules/
+dist/
+
+# Environment — never commit real secrets
 .env
+.env.*
+!.env.example
 *.local
+
+# Local databases
 server/data/*.sqlite*
+*.db
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+
+
+
+
+
+
+
+
+
+
+
+
