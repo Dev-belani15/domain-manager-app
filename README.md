@@ -138,3 +138,7 @@ Built by [Dev Belani](https://github.com/Dev-belani15).
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Project guidelines
+
+[Contributing](CONTRIBUTING.md) · [Security policy](SECURITY.md)
