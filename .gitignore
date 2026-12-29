@@ -20,15 +20,21 @@ server/data/*.sqlite*
 .idea/
 .vscode/
 
+# SQLite sidecars and local database copies
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
 
-
-
-
-
-
-
-
-
-
-
-
+# Private key and signing material — keep outside source control
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore

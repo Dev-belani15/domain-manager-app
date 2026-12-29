@@ -1,15 +1,30 @@
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import { randomBytes } from 'node:crypto';
 import { dbService } from './db.js';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'domain_portal_super_secure_jwt_secret_9834271';
+// Evaluate after dotenv initialization, not at ESM import time.
+const developmentSecret = randomBytes(32).toString('hex');
+function getJwtSecret() {
+  const configured = process.env.JWT_SECRET?.trim();
+  if (configured && configured.length >= 32 && !/^(?:replace|your|change|example)/i.test(configured)) {
+    return configured;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Configure a unique JWT_SECRET of at least 32 characters before deployment.');
+  }
+  // Local developer sessions intentionally expire on restart without a configured key.
+  return developmentSecret;
+}
 const COOKIE_NAME = 'domain_portal_token';
 
 // Admin email list from environment
-const adminEmails = (process.env.ADMIN_EMAILS || 'admin@domainportal.com')
-  .split(',')
-  .map(e => e.trim().toLowerCase())
-  .filter(Boolean);
+function getAdminEmails() {
+  return (process.env.ADMIN_EMAILS || '')
+    .split(',')
+    .map(e => e.trim().toLowerCase())
+    .filter(Boolean);
+}
 
 export const authService = {
   hashPassword(password) {
@@ -24,7 +39,7 @@ export const authService = {
 
   isAdminEmail(email) {
     if (!email) return false;
-    return adminEmails.includes(email.trim().toLowerCase());
+    return getAdminEmails().includes(email.trim().toLowerCase());
   },
 
   generateToken(user) {
@@ -36,14 +51,14 @@ export const authService = {
         clientRef: user.client_ref,
         name: user.name
       },
-      JWT_SECRET,
+      getJwtSecret(),
       { expiresIn: '7d' }
     );
   },
 
   verifyToken(token) {
     try {
-      return jwt.verify(token, JWT_SECRET);
+      return jwt.verify(token, getJwtSecret());
     } catch {
       return null;
     }

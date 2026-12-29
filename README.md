@@ -1,5 +1,8 @@
 # DomainPortal
 
+
+> Deployment security: set `JWT_SECRET` to a unique, high-entropy value (at least 32 characters). Configure `ADMIN_EMAILS` explicitly. Never commit `.env` or use sample secrets in production. Without a configured JWT secret, local development sessions expire on restart; production requires a configured secret.
+
 ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
 ![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-3FC8E?logo=supabase&logoColor=white)
