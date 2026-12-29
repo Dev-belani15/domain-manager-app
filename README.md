@@ -1,5 +1,7 @@
 # DomainPortal — Multi-Tenant Domain Management
 
+[![Build and checks](https://github.com/Dev-belani15/domain-manager-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Dev-belani15/domain-manager-app/actions/workflows/ci.yml)
+
 **A client submission portal and administrator workspace for domain portfolios.**
 
 
