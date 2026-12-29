@@ -1,4 +1,6 @@
-# DomainPortal
+# DomainPortal — Multi-Tenant Domain Management
+
+**A client submission portal and administrator workspace for domain portfolios.**
 
 
 > Deployment security: set `JWT_SECRET` to a unique, high-entropy value (at least 32 characters). Configure `ADMIN_EMAILS` explicitly. Never commit `.env` or use sample secrets in production. Without a configured JWT secret, local development sessions expire on restart; production requires a configured secret.
@@ -9,11 +11,19 @@
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black)
 ![Multi-Tenant](https://img.shields.io/badge/Multi--Tenant-SaaS-blue)
 
-A secure, enterprise-grade multi-tenant domain submission portal and administrator dashboard powered by **Supabase PostgreSQL**, **Firebase Authentication**, and **Strict Client Data Isolation**.
+DomainPortal combines a Vite frontend, Express API, Supabase PostgreSQL storage and Firebase/Google sign-in flows. It is designed to separate client records and provide an administrator view of domain submissions.
 
 ---
 
-## 🏛️ Multi-Client Architecture & Data Isolation
+## Features
+
+- **Client portal** — submit, review, filter and manage domain entries.
+- **Administrative dashboard** — inspect submissions and manage domain status across tenants.
+- **Search and reporting** — sort domains by asking price, review portfolio totals and export tabular records.
+- **Authentication and authorization** — account sign-in, role-based endpoints and tenant-scoped queries.
+- **Multi-tenant data model** — associate domain submissions with their owning client IDs.
+
+## Architecture & data isolation
 
 ### How Do Multiple Clients Only See Their Specific Data?
 
@@ -26,7 +36,7 @@ A secure, enterprise-grade multi-tenant domain submission portal and administrat
      ```sql
      SELECT * FROM domains WHERE user_id = :authenticated_client_id ORDER BY date_added DESC;
      ```
-   - Client A **never** receives Client B's domains over the network.
+   - Tenant filters are intended to limit the response to the authenticated client. Verify end-to-end authorization and isolation before production deployment.
    - Client metrics (Total Domains, Total Asking Value, Available, Pending, Sold) are computed solely from the client's own isolated dataset.
 4. **Administrator Multi-Tenant Oversight**:
    - Only accounts with `role = 'admin'` (or designated in `ADMIN_EMAILS`) can access the Admin Dashboard (`/api/admin/*`).
@@ -34,9 +44,9 @@ A secure, enterprise-grade multi-tenant domain submission portal and administrat
 
 ---
 
-## 🗄️ Supabase Database (PostgreSQL) Integration
+## Supabase database setup
 
-DomainPortal includes complete Supabase PostgreSQL database support with Row-Level Security (RLS).
+DomainPortal includes Supabase PostgreSQL integration and a schema for Row-Level Security (RLS). Review the deployed policies and server-side access checks before connecting real client data.
 
 ### Setup Supabase:
 
@@ -55,7 +65,7 @@ DomainPortal includes complete Supabase PostgreSQL database support with Row-Lev
 
 ---
 
-## 🔥 Firebase Authentication Integration
+## Firebase authentication setup
 
 Supports Email/Password Sign Up, Sign In, and Google OAuth popup.
 
@@ -78,11 +88,11 @@ Supports Email/Password Sign Up, Sign In, and Google OAuth popup.
 
 ---
 
-## 🚀 How to Run
+## Getting started
 
 1. **Install dependencies**:
    ```bash
-   npm install
+   npm ci
    ```
 
 2. **Configure Environment Variables**:
@@ -100,7 +110,7 @@ Supports Email/Password Sign Up, Sign In, and Google OAuth popup.
    ```bash
    npm test
    ```
-   Runs 20 security tests + 20 multi-tenant isolation tests verifying that multiple clients can never see each other's data.
+   Runs the repository's security and sign-up test scripts. Passing these tests does not replace a full authentication and authorization review.
 
 5. **Start Application**:
    ```bash
@@ -109,13 +119,22 @@ Supports Email/Password Sign Up, Sign In, and Google OAuth popup.
    - Frontend: `http://localhost:5173`
    - Backend API: `http://localhost:3001`
 
-   ---
 
-   ## Author
+## Tech stack
 
-   Built by [Dev Belani](https://github.com/Dev-belani15).
+- **Frontend:** Vite, JavaScript, HTML, CSS
+- **Backend:** Node.js, Express, bcrypt, JWT
+- **Data and identity:** Supabase PostgreSQL, Firebase Authentication, Google OAuth
+- **Exports:** XLSX
 
-   ## License
+## Security & deployment
 
-   This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-   
+Use unique deployment secrets and configure administrator emails explicitly. Keep service-role keys server-side; only expose public client configuration. Use synthetic records for development. Complete an authentication and authorization security review before public deployment with actual customer data.
+
+## Author
+
+Built by [Dev Belani](https://github.com/Dev-belani15).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
